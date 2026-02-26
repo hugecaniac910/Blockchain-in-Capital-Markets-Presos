@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Future of Capital Markets: Tokenization</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0e17;
+            --bg-secondary: #111827;
+            --bg-card: #1a2234;
+            --accent-cyan: #00d4ff;
+            --accent-teal: #14f195;
+            --accent-purple: #9945ff;
+            --accent-orange: #ff6b35;
+            --accent-pink: #ff4d6d;
+            --text-primary: #ffffff;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* Navigation Sidebar */
+        .nav-sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            height: 100vh;
+            width: 280px;
+            background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+            border-right: 1px solid rgba(0, 212, 255, 0.1);
+            padding: 2rem 1.5rem;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .nav-logo {
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent-cyan);
+            margin-bottom: 3rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+        }
+
+        .nav-chapters {
+            list-style: none;
+            flex: 1;
+        }
+
+        .nav-chapter {
+            padding: 0.875rem 1rem;
+            margin-bottom: 0.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-chapter::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 3px;
+            background: var(--accent-cyan);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .nav-chapter:hover {
+            background: rgba(0, 212, 255, 0.05);
+            color: var(--text-primary);
+        }
+
+        .nav-chapter.active {
+            background: rgba(0, 212, 255, 0.1);
+            color: var(--accent-cyan);
+        }
+
+        .nav-chapter.active::before {
+            transform: scaleY(1);
+        }
+
+        .nav-chapter-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-right: 0.75rem;
+        }
+
+        /* Slide Counter */
+        .slide-counter {
+            position: fixed;
+            top: 2rem;
+            right: 2.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1rem;
+            color: var(--text-muted);
+            z-index: 100;
+        }
+
+        .slide-counter .current {
+            color: var(--accent-cyan);
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        /* Main Content */
+        .presentation {
+            margin-left: 280px;
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 4rem 6rem;
+            opacity: 0;
+            transform: translateX(100px);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            pointer-events: none;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: translateX(0);
+            pointer-events: all;
+        }
+
+        .slide.prev {
+            transform: translateX(-100px);
+        }
+
+        /* Slide Content Styles */
+        .slide-tag {
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--accent-cyan);
+            margin-bottom: 1.5rem;
+        }
+
+        .slide-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            text-align: center;
+            max-width: 900px;
+        }
+
+        .slide-subtitle {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        /* Visual Elements */
+        .chain-diagram {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            margin-top: 2rem;
+        }
+
+        .chain-node {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .chain-box {
+            width: 100px;
+            height: 100px;
+            background: var(--bg-card);
+            border: 2px solid rgba(255, 107, 53, 0.3);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .chain-box:hover {
+            border-color: var(--accent-orange);
+            box-shadow: 0 0 30px rgba(255, 107, 53, 0.2);
+        }
+
+        .chain-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .chain-arrow {
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-orange), transparent);
+            position: relative;
+            margin: 0 -5px;
+        }
+
+        .chain-arrow::after {
+            content: '→';
+            position: absolute;
+            right: -10px;
+            top: -10px;
+            color: var(--accent-orange);
+            font-size: 1.2rem;
+        }
+
+        /* Buffer indicators */
+        .buffer-zone {
+            position: absolute;
+            bottom: -35px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 77, 109, 0.2);
+            border: 1px solid var(--accent-pink);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.6rem;
+            color: var(--accent-pink);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* Key Points */
+        .key-points {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+            max-width: 800px;
+        }
+
+        .key-point {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.25rem;
+            background: var(--bg-card);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .key-point-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-teal));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .key-point-text {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .key-point-text strong {
+            color: var(--text-primary);
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        /* Future Chain (Streamlined) */
+        .future-diagram {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            padding: 3rem 4rem;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.05), rgba(20, 241, 149, 0.05));
+            border-radius: 20px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            position: relative;
+        }
+
+        .future-node {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .future-box {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--bg-card), var(--bg-secondary));
+            border: 2px solid var(--accent-cyan);
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 1.75rem;
+            box-shadow: 0 0 40px rgba(0, 212, 255, 0.15);
+        }
+
+        .future-box-label {
+            font-size: 0.65rem;
+            color: var(--accent-teal);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .sync-line {
+            flex: 1;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-teal));
+            border-radius: 2px;
+            position: relative;
+        }
+
+        .sync-line::before {
+            content: '⚡';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.25rem;
+        }
+
+        .atomic-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-teal));
+            color: var(--bg-primary);
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* Friction Visual */
+        .friction-visual {
+            display: flex;
+            gap: 4rem;
+            margin-top: 3rem;
+        }
+
+        .friction-side {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 2rem;
+            border-radius: 16px;
+            width: 280px;
+        }
+
+        .friction-side.legacy {
+            background: rgba(255, 77, 109, 0.1);
+            border: 1px solid rgba(255, 77, 109, 0.3);
+        }
+
+        .friction-side.new {
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+        }
+
+        .friction-icon {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .friction-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .friction-side.legacy .friction-title {
+            color: var(--accent-pink);
+        }
+
+        .friction-side.new .friction-title {
+            color: var(--accent-cyan);
+        }
+
+        .friction-list {
+            list-style: none;
+            text-align: center;
+        }
+
+        .friction-list li {
+            padding: 0.5rem 0;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .friction-list li:last-child {
+            border-bottom: none;
+        }
+
+        .vs-badge {
+            width: 60px;
+            height: 60px;
+            background: var(--bg-card);
+            border: 2px solid var(--text-muted);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            align-self: center;
+        }
+
+        /* NYSE Case Study */
+        .case-study-header {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .case-logo {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #1a365d, #2563eb);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .case-meta {
+            text-align: left;
+        }
+
+        .case-name {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .case-tagline {
+            color: var(--accent-orange);
+            font-size: 1rem;
+        }
+
+        .irony-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+            max-width: 900px;
+        }
+
+        .irony-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+        }
+
+        .irony-card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .irony-card-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--accent-cyan);
+        }
+
+        .irony-card-desc {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* Canton Network */
+        .canton-visual {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .canton-feature {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            padding: 2rem;
+            background: var(--bg-card);
+            border-radius: 16px;
+            border: 1px solid rgba(20, 241, 149, 0.2);
+            width: 200px;
+            transition: all 0.3s ease;
+        }
+
+        .canton-feature:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-teal);
+            box-shadow: 0 10px 40px rgba(20, 241, 149, 0.1);
+        }
+
+        .canton-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent-teal), var(--accent-cyan));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+        }
+
+        .canton-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .canton-desc {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-align: center;
+        }
+
+        /* Big Numbers */
+        .big-stats {
+            display: flex;
+            gap: 4rem;
+            margin-top: 2rem;
+        }
+
+        .big-stat {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .big-number {
+            font-size: 6rem;
+            font-weight: 700;
+            line-height: 1;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .big-label {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* Conclusion Box */
+        .conclusion-box {
+            margin-top: 3rem;
+            padding: 2rem 3rem;
+            background: linear-gradient(135deg, rgba(153, 69, 255, 0.1), rgba(0, 212, 255, 0.1));
+            border: 1px solid rgba(153, 69, 255, 0.3);
+            border-radius: 16px;
+            max-width: 700px;
+            text-align: center;
+        }
+
+        .conclusion-text {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .conclusion-text strong {
+            color: var(--accent-purple);
+        }
+
+        /* Navigation hints */
+        .nav-hint {
+            position: fixed;
+            bottom: 2rem;
+            right: 2.5rem;
+            display: flex;
+            gap: 0.5rem;
+            z-index: 100;
+        }
+
+        .nav-key {
+            width: 40px;
+            height: 40px;
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: var(--text-muted);
+            transition: all 0.2s ease;
+        }
+
+        .nav-key:hover {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+        }
+
+        /* Background decoration */
+        .bg-glow {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            filter: blur(150px);
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .bg-glow-1 {
+            background: var(--accent-cyan);
+            top: -200px;
+            right: -200px;
+            opacity: 0.15;
+        }
+
+        .bg-glow-2 {
+            background: var(--accent-purple);
+            bottom: -300px;
+            left: 200px;
+            opacity: 0.1;
+        }
+
+        /* Grid pattern overlay */
+        .presentation::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .slide > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .slide.active .slide-tag {
+            animation: fadeInUp 0.5s ease forwards;
+        }
+
+        .slide.active .slide-title {
+            animation: fadeInUp 0.5s ease 0.1s forwards;
+        }
+
+        .slide.active .slide-subtitle {
+            animation: fadeInUp 0.5s ease 0.2s forwards;
+        }
+
+        /* Progress bar */
+        .progress-bar {
+            position: fixed;
+            bottom: 0;
+            left: 280px;
+            right: 0;
+            height: 3px;
+            background: var(--bg-secondary);
+            z-index: 100;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-teal));
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Glows -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <!-- Navigation Sidebar -->
+    <nav class="nav-sidebar">
+        <div class="nav-logo">Capital Markets</div>
+        <ul class="nav-chapters">
+            <li class="nav-chapter active" data-slide="0">
+                <span class="nav-chapter-number">01</span>Current Value Chain
+            </li>
+            <li class="nav-chapter" data-slide="1">
+                <span class="nav-chapter-number">02</span>Future Tokenized Chain
+            </li>
+            <li class="nav-chapter" data-slide="2">
+                <span class="nav-chapter-number">03</span>Real-World Constraints
+            </li>
+            <li class="nav-chapter" data-slide="3">
+                <span class="nav-chapter-number">04</span>Case Study: NYSE
+            </li>
+            <li class="nav-chapter" data-slide="4">
+                <span class="nav-chapter-number">05</span>Case Study: Canton
+            </li>
+            <li class="nav-chapter" data-slide="5">
+                <span class="nav-chapter-number">06</span>Analysis & Summary
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Slide Counter -->
+    <div class="slide-counter">
+        <span class="current">1</span> / 6
+    </div>
+
+    <!-- Navigation Hint -->
+    <div class="nav-hint">
+        <div class="nav-key">←</div>
+        <div class="nav-key">→</div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar">
+        <div class="progress-fill" style="width: 16.67%;"></div>
+    </div>
+
+    <!-- Main Presentation -->
+    <main class="presentation">
+        <!-- Slide 1: Current Capital Markets -->
+        <section class="slide active" data-index="0">
+            <span class="slide-tag">The Problem</span>
+            <h1 class="slide-title">"Coordination Intense"<br>Legacy Architecture</h1>
+            <p class="slide-subtitle">Sequential processing through independent institutions</p>
+            
+            <div class="chain-diagram">
+                <div class="chain-node">
+                    <div class="chain-box">🏦</div>
+                    <span class="chain-label">Exchange</span>
+                </div>
+                <div class="chain-arrow"></div>
+                <div class="chain-node">
+                    <div class="chain-box">
+                        ⚖️
+                    </div>
+                    <span class="chain-label">CCP</span>
+                </div>
+                <div class="chain-arrow"></div>
+                <div class="chain-node">
+                    <div class="chain-box">
+                        📊
+                    </div>
+                    <span class="chain-label">CSD</span>
+                </div>
+                <div class="chain-arrow"></div>
+                <div class="chain-node">
+                    <div class="chain-box">
+                        🔐
+                    </div>
+                    <span class="chain-label">Custodian</span>
+                </div>
+            </div>
+
+            <div class="key-points" style="margin-top: 4rem;">
+                <div class="key-point">
+                    <div class="key-point-icon">🔄</div>
+                    <div class="key-point-text">
+                        <strong>Coordination Rents</strong>
+                        Intermediaries capture value from structural frictions
+                    </div>
+                </div>
+                <div class="key-point">
+                    <div class="key-point-icon">⏱️</div>
+                    <div class="key-point-text">
+                        <strong>Risk-Bearing Windows</strong>
+                        Time lags create counterparty risk requiring buffers
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 2: Future Tokenized Chain -->
+        <section class="slide" data-index="1">
+            <span class="slide-tag">The Solution</span>
+            <h1 class="slide-title">Infrastructure-Level<br>Synchronization</h1>
+            <p class="slide-subtitle">Shared-state architecture eliminates reconciliation</p>
+            
+            <div class="future-diagram">
+                <div class="atomic-badge">⚡ Atomic Settlement</div>
+                <div class="future-node">
+                    <div class="future-box">
+                        💰
+                        <span class="future-box-label">Cash</span>
+                    </div>
+                </div>
+                <div class="sync-line"></div>
+                <div class="future-node">
+                    <div class="future-box">
+                        🔗
+                        <span class="future-box-label">DLT</span>
+                    </div>
+                </div>
+                <div class="sync-line"></div>
+                <div class="future-node">
+                    <div class="future-box">
+                        📜
+                        <span class="future-box-label">Security</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="key-points" style="margin-top: 3rem;">
+                <div class="key-point">
+                    <div class="key-point-icon">⚡</div>
+                    <div class="key-point-text">
+                        <strong>DvP: Delivery vs Payment</strong>
+                        Simultaneous transfer eliminates settlement gaps
+                    </div>
+                </div>
+                <div class="key-point">
+                    <div class="key-point-icon">🤖</div>
+                    <div class="key-point-text">
+                        <strong>Smart Contracts</strong>
+                        Automated margin & workflow logic
+                    </div>
+                </div>
+                <div class="key-point">
+                    <div class="key-point-icon">💎</div>
+                    <div class="key-point-text">
+                        <strong>Capital Efficiency</strong>
+                        Reduced need for heavy reserves
+                    </div>
+                </div>
+                <div class="key-point">
+                    <div class="key-point-icon">🌐</div>
+                    <div class="key-point-text">
+                        <strong>Shared State</strong>
+                        Single source of truth for all participants
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 3: Real-World Constraints -->
+        <section class="slide" data-index="2">
+            <span class="slide-tag">The Reality</span>
+            <h1 class="slide-title">Institutional Friction</h1>
+            <p class="slide-subtitle">Why total disintermediation won't happen overnight</p>
+            
+            <div class="friction-visual">
+                <div class="friction-side legacy">
+                    <div class="friction-icon">🏛️</div>
+                    <div class="friction-title">Legacy Systems</div>
+                    <ul class="friction-list">
+                        <li>Default management</li>
+                        <li>Regulatory reporting</li>
+                        <li>Complex integrations</li>
+                        <li>Legal frameworks</li>
+                    </ul>
+                </div>
+                
+                <div class="vs-badge">VS</div>
+                
+                <div class="friction-side new">
+                    <div class="friction-icon">🚀</div>
+                    <div class="friction-title">DLT Innovation</div>
+                    <ul class="friction-list">
+                        <li>Atomic settlement</li>
+                        <li>Programmable logic</li>
+                        <li>Shared state</li>
+                        <li>Capital efficiency</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="conclusion-box" style="margin-top: 2rem; max-width: 600px;">
+                <p class="conclusion-text">
+                    <strong>Incumbent Defense:</strong> Traditional intermediaries are building "permissioned" platforms that act as gatekeepers, protecting their fee structures.
+                </p>
+            </div>
+        </section>
+
+        <!-- Slide 4: NYSE Case Study -->
+        <section class="slide" data-index="3">
+            <span class="slide-tag">Case Study</span>
+            
+            <div class="case-study-header">
+                <div class="case-logo">NYSE</div>
+                <div class="case-meta">
+                    <div class="case-name">New York Stock Exchange</div>
+                    <div class="case-tagline">The "Innovator's Dilemma" in Practice</div>
+                </div>
+            </div>
+
+            <h1 class="slide-title" style="font-size: 2.5rem;">Defensive Tokenization</h1>
+            
+            <div class="irony-cards">
+                <div class="irony-card">
+                    <div class="irony-card-icon">🕐</div>
+                    <div class="irony-card-title">24/7 Trading</div>
+                    <div class="irony-card-desc">New platform offers round-the-clock access with instant settlement</div>
+                </div>
+                <div class="irony-card">
+                    <div class="irony-card-icon">🚧</div>
+                    <div class="irony-card-title">Restricted Access</div>
+                    <div class="irony-card-desc">Limited exclusively to "qualified broker-dealers"</div>
+                </div>
+                <div class="irony-card">
+                    <div class="irony-card-icon">🎭</div>
+                    <div class="irony-card-title">The Irony</div>
+                    <div class="irony-card-desc">NYSE already has the tech—delays are business choices</div>
+                </div>
+            </div>
+
+            <div class="conclusion-box" style="margin-top: 2rem;">
+                <p class="conclusion-text">
+                    Critics call it <strong>"vaporware"</strong>—mimicking blockchain features while entrenching the very middlemen the technology was meant to displace.
+                </p>
+            </div>
+        </section>
+
+        <!-- Slide 5: Canton Network -->
+        <section class="slide" data-index="4">
+            <span class="slide-tag">Case Study</span>
+            <h1 class="slide-title">The Canton Network</h1>
+            <p class="slide-subtitle">Privacy-first DLT for institutional finance</p>
+            
+            <div class="canton-visual">
+                <div class="canton-feature">
+                    <div class="canton-icon">⚡</div>
+                    <div class="canton-label">Instant Settlement</div>
+                    <div class="canton-desc">Near-zero transaction time via DLT</div>
+                </div>
+                <div class="canton-feature">
+                    <div class="canton-icon">🔒</div>
+                    <div class="canton-label">Privacy-First</div>
+                    <div class="canton-desc">Masked identifiers & timestamps</div>
+                </div>
+                <div class="canton-feature">
+                    <div class="canton-icon">💸</div>
+                    <div class="canton-label">Cost Reduction</div>
+                    <div class="canton-desc">Eliminates clearing house fees</div>
+                </div>
+                <div class="canton-feature">
+                    <div class="canton-icon">🔓</div>
+                    <div class="canton-label">Unlocked Liquidity</div>
+                    <div class="canton-desc">Capital reserves released back into system</div>
+                </div>
+            </div>
+
+            <div class="key-points" style="margin-top: 3rem; max-width: 600px;">
+                <div class="key-point" style="grid-column: 1 / -1;">
+                    <div class="key-point-icon">🎯</div>
+                    <div class="key-point-text">
+                        <strong>Target: Administrative Overhead</strong>
+                        Eliminates expenses in trade validation, reconciliation, and audits while maintaining public records of validity.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 6: Analysis & Summary -->
+        <section class="slide" data-index="5">
+            <span class="slide-tag">The Opportunity</span>
+            <h1 class="slide-title">A Battle for Value</h1>
+            
+            <div class="big-stats">
+                <div class="big-stat">
+                    <div class="big-number">$135B</div>
+                    <div class="big-label">Potential Savings</div>
+                </div>
+                <div class="big-stat">
+                    <div class="big-number">23%</div>
+                    <div class="big-label">Cost Reduction</div>
+                </div>
+            </div>
+
+            <div class="key-points" style="margin-top: 3rem; max-width: 700px;">
+                <div class="key-point">
+                    <div class="key-point-icon">🌍</div>
+                    <div class="key-point-text">
+                        <strong>Democratization</strong>
+                        Fractional assets lower capital floors for participation
+                    </div>
+                </div>
+                <div class="key-point">
+                    <div class="key-point-icon">⚔️</div>
+                    <div class="key-point-text">
+                        <strong>Control Battle</strong>
+                        Who captures value in the new infrastructure?
+                    </div>
+                </div>
+            </div>
+
+            <div class="conclusion-box">
+                <p class="conclusion-text">
+                    While technology enables <strong>disintermediation</strong>, the future market structure will likely be a <strong>hybrid</strong>—determined by which institutions can best <strong>control the transition</strong>.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Presentation State
+        let currentSlide = 0;
+        const totalSlides = 6;
+        const slides = document.querySelectorAll('.slide');
+        const navChapters = document.querySelectorAll('.nav-chapter');
+        const slideCounter = document.querySelector('.slide-counter .current');
+        const progressFill = document.querySelector('.progress-fill');
+
+        // Update slide display
+        function updateSlide(newIndex, direction = 'next') {
+            if (newIndex < 0 || newIndex >= totalSlides) return;
+            
+            // Update slides
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active', 'prev');
+                if (index === newIndex) {
+                    slide.classList.add('active');
+                } else if (index < newIndex) {
+                    slide.classList.add('prev');
+                }
+            });
+
+            // Update navigation
+            navChapters.forEach((chapter, index) => {
+                chapter.classList.toggle('active', index === newIndex);
+            });
+
+            // Update counter
+            slideCounter.textContent = newIndex + 1;
+
+            // Update progress bar
+            const progress = ((newIndex + 1) / totalSlides) * 100;
+            progressFill.style.width = `${progress}%`;
+
+            currentSlide = newIndex;
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                updateSlide(currentSlide + 1, 'next');
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                updateSlide(currentSlide - 1, 'prev');
+            } else if (e.key === 'Home') {
+                e.preventDefault();
+                updateSlide(0);
+            } else if (e.key === 'End') {
+                e.preventDefault();
+                updateSlide(totalSlides - 1);
+            }
+        });
+
+        // Chapter click navigation
+        navChapters.forEach((chapter) => {
+            chapter.addEventListener('click', () => {
+                const slideIndex = parseInt(chapter.dataset.slide);
+                updateSlide(slideIndex);
+            });
+        });
+
+        // Touch/swipe support for mobile
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            const diff = touchStartX - touchEndX;
+            if (Math.abs(diff) > 50) {
+                if (diff > 0) {
+                    updateSlide(currentSlide + 1, 'next');
+                } else {
+                    updateSlide(currentSlide - 1, 'prev');
+                }
+            }
+        });
+
+        // Fullscreen toggle with F key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'f' || e.key === 'F') {
+                if (!document.fullscreenElement) {
+                    document.documentElement.requestFullscreen();
+                } else {
+                    document.exitFullscreen();
+                }
+            }
+        });
+
+        // Initialize
+        updateSlide(0);
+    </script>
+</body>
+</html>
